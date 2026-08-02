@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#b9d9f5">
 <meta name="description" content="Далиданың Тілашар тойы және 7 жасқа толуына арналған шақыру">
 <title>Далиданың мерекесіне шақыру</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   :root {
     --sky:#dceeff;
@@ -41,8 +44,127 @@
     animation: drift 16s linear infinite;
   }
   @keyframes drift{from{transform:translateY(0)}to{transform:translateY(28px)}}
-  .page{max-width:720px;margin:auto;position:relative}
-  section{padding:42px 20px;position:relative}
+  .page{
+    max-width:720px;margin:auto;position:relative;min-height:100vh;
+    border-left:1px solid rgba(217,182,111,.38);
+    border-right:1px solid rgba(217,182,111,.38);
+    box-shadow:0 0 80px rgba(84,125,166,.08);
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.22));
+  }
+  .page::before{
+    content:"";position:absolute;inset:14px;
+    border:1px solid rgba(217,182,111,.30);border-radius:28px;
+    pointer-events:none;z-index:1;
+  }
+  .ornament{
+    position:absolute;z-index:0;pointer-events:none;
+    color:rgba(217,182,111,.58);font-size:30px;line-height:1;
+    filter:drop-shadow(0 0 8px rgba(255,255,255,.9));
+  }
+  .ornament.a{top:55px;left:28px;transform:rotate(-18deg)}
+  .ornament.b{top:190px;right:24px;transform:rotate(18deg);font-size:25px}
+  .ornament.c{top:510px;left:25px;font-size:22px}
+  .ornament.d{top:700px;right:27px;font-size:32px}
+  .ornament.e{top:980px;left:24px;font-size:25px}
+
+  /* Ертегідегі сәндік фон */
+  .fairy-field{
+    position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;
+  }
+  .fairy,.butterfly,.balloon{
+    position:absolute;user-select:none;filter:drop-shadow(0 4px 8px rgba(74,105,145,.18));
+  }
+  .fairy{
+    font-size:34px;
+    animation:fairyFloat var(--dur) ease-in-out var(--delay) infinite;
+    opacity:.82;
+  }
+  .fairy::after{
+    content:"✦ ✧";
+    position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);
+    color:#fff;font-size:13px;letter-spacing:7px;
+    text-shadow:0 0 8px #fff,0 0 14px #b8ddff;
+  }
+  .butterfly{
+    font-size:25px;
+    animation:butterflyFloat var(--dur) ease-in-out var(--delay) infinite;
+    opacity:.72;
+  }
+  .balloon{
+    font-size:42px;
+    animation:balloonFloat var(--dur) ease-in-out var(--delay) infinite;
+    opacity:.62;
+  }
+  @keyframes fairyFloat{
+    0%,100%{transform:translate3d(0,12px,0) rotate(-4deg)}
+    50%{transform:translate3d(16px,-18px,0) rotate(5deg)}
+  }
+  @keyframes butterflyFloat{
+    0%,100%{transform:translate3d(0,12px,0) rotate(-8deg)}
+    50%{transform:translate3d(-18px,-20px,0) rotate(10deg)}
+  }
+  @keyframes balloonFloat{
+    0%,100%{transform:translateY(14px) rotate(-3deg)}
+    50%{transform:translateY(-24px) rotate(4deg)}
+  }
+  .hero-name{
+    font-family:"Great Vibes","Alex Brush","Brush Script MT",cursive;
+    font-size:clamp(72px,16vw,118px);
+    line-height:.9;
+    letter-spacing:.5px;
+    color:#527ca7;
+    text-shadow:0 2px 0 rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.85);
+    margin:4px 0 10px;
+    font-weight:400;
+  }
+  .sparkle-field{
+    position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden;
+  }
+  .magic-spark{
+    position:absolute;color:#fff;
+    text-shadow:0 0 5px #fff,0 0 12px #a8d8ff,0 0 22px rgba(255,255,255,.9);
+    opacity:0;animation:sparkleFloat var(--dur) ease-in-out var(--delay) infinite;
+    transform:scale(.4) rotate(0deg);
+  }
+  .magic-spark::before,.magic-spark::after{
+    content:"";position:absolute;left:50%;top:50%;
+    width:2px;height:22px;background:rgba(255,255,255,.9);
+    transform:translate(-50%,-50%);border-radius:99px;
+  }
+  .magic-spark::after{transform:translate(-50%,-50%) rotate(90deg)}
+  @keyframes sparkleFloat{
+    0%,100%{opacity:0;transform:scale(.35) rotate(0deg)}
+    25%{opacity:.45}
+    50%{opacity:1;transform:scale(1) rotate(45deg)}
+    75%{opacity:.35}
+  }
+  .magic-dot{
+    position:absolute;width:4px;height:4px;border-radius:50%;
+    background:#fff;box-shadow:0 0 8px #fff,0 0 16px #a8d8ff;
+    animation:dotFloat var(--dur) ease-in-out var(--delay) infinite;
+  }
+  @keyframes dotFloat{
+    0%,100%{opacity:0;transform:translateY(14px) scale(.5)}
+    50%{opacity:.8;transform:translateY(-18px) scale(1)}
+  }
+  section{padding:42px 20px;position:relative;z-index:2}
+  .block-decor{
+    position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;
+  }
+  .block-decor .fairy,.block-decor .butterfly,.block-decor .balloon{
+    position:absolute;
+  }
+  .hero > *:not(.block-decor){position:relative;z-index:3}
+  #details > .block-decor{z-index:2}
+  #details > .card{position:relative;z-index:3}
+  .block-decor .fairy{font-size:40px;opacity:.88}
+  .block-decor .butterfly{font-size:29px;opacity:.8}
+  .block-decor .balloon{font-size:47px;opacity:.72}
+  .block-decor .fairy::after{
+    content:"✦ ✧";position:absolute;left:50%;top:45%;
+    transform:translate(-50%,-50%);color:#fff;font-size:14px;letter-spacing:7px;
+    text-shadow:0 0 8px #fff,0 0 14px #b8ddff;
+  }
   .hero{
     min-height:100svh;
     display:flex;flex-direction:column;justify-content:center;align-items:center;
@@ -95,11 +217,20 @@
   .time b{display:block;font-size:30px;color:#547da6;font-weight:400}
   .time small{font-size:12px}
   .music{
-    position:fixed;right:15px;bottom:15px;z-index:30;width:50px;height:50px;border:0;border-radius:50%;
-    background:rgba(255,255,255,.9);color:#547da6;font-size:21px;
-    box-shadow:0 8px 25px rgba(61,93,125,.2);cursor:pointer
+    position:fixed;right:16px;bottom:16px;z-index:50;
+    min-width:176px;height:56px;padding:0 20px;border:1px solid rgba(255,255,255,.95);
+    border-radius:999px;background:linear-gradient(135deg,#5f8fbd,#8fc1e9);
+    color:#fff;font-size:16px;font-family:Georgia,"Times New Roman",serif;
+    box-shadow:0 10px 30px rgba(61,93,125,.30),0 0 0 5px rgba(255,255,255,.28);
+    cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;
+    animation:musicPulse 2.4s ease-in-out infinite;
   }
-  .music.on{box-shadow:0 0 0 5px rgba(255,255,255,.35),0 8px 25px rgba(61,93,125,.2)}
+  .music .music-icon{font-size:23px;line-height:1}
+  .music.on{animation:none;background:linear-gradient(135deg,#4f789f,#7aa9d0)}
+  @keyframes musicPulse{
+    0%,100%{box-shadow:0 10px 30px rgba(61,93,125,.30),0 0 0 5px rgba(255,255,255,.28)}
+    50%{box-shadow:0 12px 34px rgba(61,93,125,.38),0 0 0 9px rgba(255,255,255,.18)}
+  }
   .wish{font-size:20px;line-height:1.85;margin:0 auto;max-width:580px}
   .footer{padding:30px 20px 55px;text-align:center;font-size:14px;color:#7590aa}
   .shoe{font-size:43px;margin:2px 0 10px;filter:drop-shadow(0 6px 7px rgba(75,113,148,.16))}
@@ -117,13 +248,32 @@
 </head>
 <body>
 <main class="page">
-  <button class="music" id="musicBtn" aria-label="Әуенді қосу">♫</button>
+  <div class="fairy-field" aria-hidden="true"></div>
+  <div class="sparkle-field" id="sparkleField"></div>
+  <div class="ornament a">✦</div>
+  <div class="ornament b">✧</div>
+  <div class="ornament c">❈</div>
+  <div class="ornament d">✦</div>
+  <div class="ornament e">✧</div>
+
+  <button class="music" id="musicBtn" aria-label="Әуенді қосу">
+    <span class="music-icon">♫</span><span id="musicLabel">Әуенді қосу</span>
+  </button>
+  <div id="youtubePlayer" style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none;"></div>
 
   <section class="hero">
+    <div class="block-decor" aria-hidden="true">
+      <span class="fairy" style="left:9%;top:20%;--dur:5.8s;--delay:0s">🧚🏻‍♀️</span>
+      <span class="fairy" style="right:8%;top:24%;--dur:6.4s;--delay:1s">🧚🏼‍♀️</span>
+      <span class="butterfly" style="left:22%;top:38%;--dur:4.7s;--delay:.4s">🦋</span>
+      <span class="butterfly" style="right:20%;top:43%;--dur:5.3s;--delay:1.2s">🦋</span>
+      <span class="balloon" style="left:6%;top:55%;--dur:6.5s;--delay:.5s">🎈</span>
+      <span class="balloon" style="right:5%;top:58%;--dur:7.2s;--delay:1.7s">🎈</span>
+    </div>
     <div class="moon"></div>
     <div class="castle">🏰</div>
     <div class="eyebrow">ертегідей ерекше күн</div>
-    <h1>Далида</h1>
+    <h1 class="hero-name">Далида</h1>
     <p class="subtitle">Тілашар тойы және<br>7 жасқа толу мерекесі</p>
     <div class="gold-line"></div>
     <p class="intro">Қуанышты күнімізде жанымыздан табылып, Далиданың мерекесіне ортақтасуға шақырамыз!</p>
@@ -131,6 +281,15 @@
   </section>
 
   <section id="details">
+    <div class="block-decor" aria-hidden="true">
+      <span class="fairy" style="left:7%;top:13%;--dur:6.2s;--delay:.8s">🧚🏻‍♀️</span>
+      <span class="fairy" style="right:7%;top:20%;--dur:6.8s;--delay:1.6s">🧚🏼‍♀️</span>
+      <span class="butterfly" style="left:16%;top:32%;--dur:4.9s;--delay:.2s">🦋</span>
+      <span class="butterfly" style="right:13%;top:38%;--dur:5.6s;--delay:1.1s">🦋</span>
+      <span class="balloon" style="left:4%;top:61%;--dur:6.6s;--delay:.4s">🎈</span>
+      <span class="balloon" style="right:4%;top:67%;--dur:7.1s;--delay:1.4s">🎈</span>
+      <span class="butterfly" style="right:25%;bottom:9%;--dur:5.1s;--delay:2s">🦋</span>
+    </div>
     <div class="card">
       <div class="shoe">🥿</div>
       <h2 class="section-title">Қадірлі қонағымыз болыңыз!</h2>
@@ -183,6 +342,22 @@
 </main>
 
 <script>
+  // Көптеген нәзік жарқылдар: телефонда да жеңіл жұмыс істеуі үшін CSS-анимациямен жасалады.
+  const sparkleField=document.getElementById("sparkleField");
+  for(let i=0;i<34;i++){
+    const s=document.createElement("span");
+    s.className=i%3===0?"magic-spark":"magic-dot";
+    s.style.left=(Math.random()*100)+"%";
+    s.style.top=(Math.random()*100)+"%";
+    s.style.setProperty("--dur",(3.2+Math.random()*4.5)+"s");
+    s.style.setProperty("--delay",(Math.random()*4)+"s");
+    if(s.className==="magic-spark"){
+      s.textContent=i%2===0?"✦":"✧";
+      s.style.fontSize=(10+Math.random()*17)+"px";
+    }
+    sparkleField.appendChild(s);
+  }
+
   const target = new Date("2026-09-05T16:00:00+05:00").getTime();
   function tick(){
     const now = Date.now(), diff = Math.max(0, target-now);
@@ -197,34 +372,32 @@
   }
   tick(); setInterval(tick,1000);
 
-  // Жеңіл, өзіндік ертегі әуені: сыртқы файл қажет емес.
-  let audioCtx, timer, playing=false, step=0;
-  const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
-  function playNote(freq,when,dur){
-    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-    osc.type="sine"; osc.frequency.value=freq;
-    gain.gain.setValueAtTime(0.0001,when);
-    gain.gain.exponentialRampToValueAtTime(0.075,when+0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001,when+dur);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(when); osc.stop(when+dur+0.05);
-  }
-  function schedule(){
-    const t=audioCtx.currentTime+0.03;
-    for(let i=0;i<notes.length;i++) playNote(notes[i],t+i*.42,.34);
-  }
-  document.getElementById("musicBtn").addEventListener("click",async()=>{
-    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==="suspended") await audioCtx.resume();
-    const btn=document.getElementById("musicBtn");
+  // YouTube әуені: пайдаланушы берген Cinderella саундтрегі.
+  let player=null, playerReady=false, playing=false;
+  window.onYouTubeIframeAPIReady=function(){
+    player=new YT.Player("youtubePlayer",{
+      height:"1",width:"1",videoId:"Ow25lvYoKXo",
+      playerVars:{autoplay:0,controls:0,rel:0,playsinline:1},
+      events:{onReady:function(){playerReady=true;}}
+    });
+  };
+  const musicBtn=document.getElementById("musicBtn");
+  const musicLabel=document.getElementById("musicLabel");
+  musicBtn.addEventListener("click",function(){
+    if(!playerReady || !player) return;
     if(!playing){
-      playing=true; btn.classList.add("on"); btn.textContent="❚❚"; schedule();
-      timer=setInterval(schedule, notes.length*420);
-    } else {
-      playing=false; btn.classList.remove("on"); btn.textContent="♫";
-      clearInterval(timer);
+      player.playVideo();
+      playing=true;
+      musicBtn.classList.add("on");
+      musicLabel.textContent="Әуенді тоқтату";
+    }else{
+      player.pauseVideo();
+      playing=false;
+      musicBtn.classList.remove("on");
+      musicLabel.textContent="Әуенді қосу";
     }
   });
 </script>
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>
